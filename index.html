@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>一份圣诞惊喜 · Merry Christmas!</title>
+  <meta name="theme-color" content="#060f2c">
+  <meta name="description" content="有人为你准备了一份圣诞惊喜。点亮星光，装饰圣诞树，拆开雪地里的礼物。">
+  <meta property="og:title" content="一份圣诞惊喜 · Merry Christmas!">
+  <meta property="og:description" content="点亮属于你的圣诞树，还有三份礼物在等你。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:image" content="https://haomingcaresunshin-prog.github.io/christmas-gift/assets/images/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="雪夜里点亮的圣诞树和三份圣诞礼物">
+  <link rel="icon" href="assets/icons/star.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/title.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/landscape.js"></script>
+  <script defer src="js/christmas.js"></script>
+  <meta property="og:url" content="https://haomingcaresunshin-prog.github.io/christmas-gift/">
+</head>
+<body>
+  <main>
+    <canvas id="land" aria-hidden="true"></canvas>
+    <div class="tools">
+      <button id="snow" aria-label="飘雪" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path id="ice" d="M12 1v22m-3-19 3 3 3-3M9 20l3-3 3 3"/><use href="#ice" transform="rotate(60 12 12)"/><use href="#ice" transform="rotate(-60 12 12)"/></svg>
+      </button>
+      <button id="music" aria-label="背景音乐" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 9l11-3"/><g fill="currentColor"><ellipse cx="6" cy="18" rx="3" ry="2.4"/><ellipse cx="17" cy="16" rx="3" ry="2.4"/></g></svg>
+      </button>
+    </div>
+    <audio id="soundtrack" preload="none" loop data-src="assets/audio/winter.m4a"></audio>
+    <div id="notice" role="status" hidden>音乐暂时无法播放，稍后可以再试</div>
+    <header>
+      <h1 lang="en">A Christmas Wish</h1>
+      <p id="message" aria-live="polite">有人为你准备了一份圣诞惊喜。</p>
+    </header>
+    <div id="tree">
+      <img src="assets/images/fir.webp" width="720" height="800" fetchpriority="high" alt="雪地里挂满彩灯和装饰球的圣诞树">
+      <canvas id="lights" width="1080" height="1200" aria-hidden="true"></canvas>
+      <img id="star" src="assets/icons/star.svg" alt="">
+      <div id="balls"></div>
+      <div id="gifts"></div>
+    </div>
+    <canvas id="effects" aria-hidden="true"></canvas>
+    <footer>
+      <button id="open" aria-label="开启惊喜，点亮圣诞树"><span>✦</span>开启惊喜<span>✦</span></button>
+      <div id="hint" hidden>轻触彩球换色 · 拆礼物收祝福<button id="replay">重播</button></div>
+    </footer>
+  </main>
+  <div id="envelope" hidden>
+    <section role="dialog" aria-modal="true" aria-labelledby="giftTitle" aria-describedby="wish">
+      <div class="flourish" aria-hidden="true">✧　✦　✧</div>
+      <h2 id="giftTitle">Merry Christmas!</h2>
+      <p id="wish"></p>
+      <button id="close">收下祝福</button>
+    </section>
+  </div>
+</body>
+</html>
